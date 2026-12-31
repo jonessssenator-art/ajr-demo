@@ -1,5 +1,4 @@
-<!doctype html><html lang="ru"><meta charset=utf-8><meta name=robots content="noindex,nofollow"><meta name=viewport content="width=device-width, initial-scale=1"><title>Аджр · Один день</title>
-<style>
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#300a20"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="robots" content="noindex,nofollow"><title>Аджр</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f5eae2;color:#490b22;font:16px -apple-system,Arial,sans-serif}main{display:flex;justify-content:center;align-items:center;gap:6vw;min-height:100vh;padding:18px}aside{width:360px}h1{font:56px Georgia;margin:0}h2{font-size:21px;margin:22px 0 12px}p{line-height:1.4}button{cursor:pointer;border:0;color:inherit;font:inherit;background:#fff9;border-radius:24px;min-height:44px;padding:9px 13px;margin:2px}button.on,.act{background:linear-gradient(#811e3c,#44071c);box-shadow:0 2px 9px #33071d33,inset 0 1px 2px #ffffffaa;color:white}button:active{transform:scale(.97)}
 #stage{position:relative;width:360px;height:742px;flex:none}
 #phone{width:360px;height:742px;position:absolute;overflow:hidden;border-radius:38px;text-align:center;color:#fff;box-shadow:0 18px 45px #50182733;background:#361b25;transform-origin:0 0}
@@ -67,11 +66,111 @@ strong{font-size:50px;display:block;letter-spacing:-1.9px;margin:3px 0}.act{font
 .new .line{border-top:1px solid #fff5;margin:15px 0}
 .new .bad{color:#ffe1a9}
 @media(max-width:780px){.new aside{display:none}#home{margin:0;min-height:35px;padding:5px 11px;font-size:14px} .new #stage{border-radius:9% / 5%}main{min-height:auto}}
-</style>
-<main><aside><h1>Аджр</h1><p>Демо · Пример без сохранения</p><h2>Пять состояний дня</h2><button id="home" onclick="go('menu')">Все режимы</button><div id=times></div><h2>Попробуй без входа</h2><div id=modes></div><p class=guide id=guide></p><p class=muted>Имитация на устройстве. Данные исчезнут при перезагрузке. Геолокация выключена.</p></aside><div id=stage><div id=phone><div id=ui></div></div></div></main>
-<script>
-const names=['Фаджр','Зухр','Аср','Магриб','Иша'], now=['05:42','12:30','14:54','16:32','18:40'], next=['Восход','Аср','Магриб','Иша','Фаджр'], at=['07:11','14:22','16:18','17:52','05:30'],left=['01:29','01:52','01:24','01:20','10:50'], tabs=['Сегодня','План','Календарь','Виджет','Уведомление','В пути'],done=new Set()
-let i=2,m=location.hash==="#plan"?1:0,rem=true,road=0,later=false
+html,body{height:100%;overflow:hidden;background:#24091b;color:#fff;-webkit-tap-highlight-color:transparent}
+body{display:grid;place-items:center;font:16px/1.32 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:radial-gradient(ellipse at 48% 18%,#815353,#210718 88%)}
+#phone{position:relative;height:100vh;height:100dvh;width:min(100vw,480px);max-height:100%;border-radius:0;isolation:isolate}
+@media(min-width:600px){#phone{height:min(930px,96dvh);border-radius:36px;box-shadow:0 28px 65px #1e0619a3}}
+.sky{background-size:505% 100%;background-position:var(--pos) center}
+.new #phone:before{background:linear-gradient(#1d071e88 0%,#47162a15 35%,#38081e48 49%,#210715ee 96%)}
+.new #ui{padding:max(14px,env(safe-area-inset-top)) clamp(15px,5vw,23px) calc(112px + env(safe-area-inset-bottom));overflow-x:hidden;text-align:left}
+.new #ui.bare{padding-bottom:max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#ui.bare>*{flex-shrink:0}
+#ui .sheet,#ui .plan,#ui .quick,#ui .panel{text-align:center;margin:16px 0;background-color:#280a1bbd;border-radius:27px;box-shadow:inset 0 1px 2px #fff8,0 8px 28px #1a001536;border:1px solid #fff6}
+#ui .sheet{padding:20px 17px}
+#ui h3{font-size:clamp(29px,8vw,36px);letter-spacing:-1.3px;margin:18px 0 15px}
+#ui p{line-height:1.43}
+#ui button{touch-action:manipulation;overflow-wrap:anywhere}
+#ui .choice{background:linear-gradient(125deg,#672c3d91,#320f20cc);box-shadow:inset 0 1px 2px #fffc,0 5px 22px #2c05132e;border:1px solid #ffffff65;border-radius:24px}
+#ui .choice small{display:block;font-size:14px}
+#ui .bar{padding:0;min-height:44px;gap:8px}
+#ui .bar button{margin:0;background:#2b0b1d66;padding:8px 14px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#ui .bar b{font:26px Georgia}
+#ui .fine,.lite{color:#ffeada;text-align:center;font-size:14px;text-shadow:0 1px 6px #25071a}
+#ui .wide{display:block;margin:8px 0}
+#ui button.primary{color:#500d23;background:linear-gradient(#fff6ed,#f9d3b2);box-shadow:inset 0 1px 1px white,0 4px 18px #2c011441}
+#ui .cta{background:linear-gradient(#912e47,#50051f);color:white;font-weight:600;box-shadow:0 7px 20px #2e02174d,inset 0 1px 2px #fff9}
+#ui .sub{background:transparent;font-size:15px;text-align:center;border:none;margin:2px auto}
+#ui .hero{margin:auto 0 20px;text-align:center}
+.hero h1{font:normal clamp(68px,20vw,92px)/1.05 Georgia;margin:16px auto;letter-spacing:-4px;text-shadow:0 3px 16px #390823}
+.hero p{font-size:19px;max-width:295px;margin:10px auto!important}
+.new .hero .orb{height:min(26vh,209px);width:min(26vh,209px);background:linear-gradient(140deg,#fff6,#fff0 45%,#ffd19842);box-shadow:inset 0 0 6px #fff,0 0 0 12px #ffffff22,0 0 0 13px #fffa,0 12px 40px #4514236b}
+.hero .orb svg{width:52%;height:52%;filter:drop-shadow(0 3px 15px #671032);stroke-width:.85}
+.startFoot{margin-top:auto;text-align:center}
+#ui .intro{padding-top:4vh}
+#ui .intro p{color:#fff3e6;max-width:340px;text-shadow:0 1px 5px #3c0820}
+#ui .opt{display:flex;align-items:center;gap:12px;background:#2b0d21ab;border:1px solid #ffffff5e;min-height:55px;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);text-align:left;padding:13px 15px;border-radius:20px}
+#ui .opt small{display:block;font-size:14px;margin-top:3px;color:inherit}
+#ui .opt i{width:19px;height:19px;border:1.5px solid currentColor;flex:none;border-radius:50%;margin-left:auto}
+#ui .opt.chosen{color:#530d25;background:#fff2e4f5}
+.opt.chosen i{background:#751e3a;box-shadow:inset 0 0 0 4px #fff2e4}
+.progress{display:flex;gap:7px;margin:16px 0}
+.progress span{height:4px;border-radius:8px;flex:1;background:#fff5}
+.progress .fill{background:#ffe6c9}
+#dock{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;z-index:4}
+.tabs{display:flex;padding:5px;border-radius:32px;background:linear-gradient(150deg,#ffffff36,#ffffff08),#2a081bea}
+.tabs button{display:grid;place-items:center;gap:3px;flex:1;padding:6px 0;font-size:12px;border-radius:25px;margin:0;background:none}
+.tabs svg{height:23px;width:23px}
+.tabs .selected{background:#ffe5cc;color:#5c0d27;font-weight:600}
+#ui .rail{display:flex;gap:4px;margin:12px 0 15px}
+#ui .rail button{flex:1;min-width:0;background:#230d20ad;font-size:clamp(12px,3.5vw,15px);padding:8px 0;margin:0;border-radius:18px}
+#ui .rail span{display:block;font-size:12px}
+#ui .rail .now{background:#ffecdb;color:#570b20}
+#ui .sun{border-radius:116px;text-align:center;margin:18px auto;width:224px;padding:10px 10px 31px;background:linear-gradient(155deg,#ffffff44,#360d21bc 62%,#381321be 85%,#ffdcbc82);-webkit-backdrop-filter:none;backdrop-filter:none}
+.sun .window{border-radius:50%;width:100%;aspect-ratio:1;border:1px solid #fff9;box-shadow:inset 0 0 14px #3b04154d,0 0 1px 8px #fff2;margin:0 auto 14px;background-image:var(--sky);background-position:var(--pos) 38%;background-size:506% 321%}
+.sun b{display:block;font-size:48px;letter-spacing:-2px;line-height:1.16;font-variant-numeric:tabular-nums}
+#ui .sun button{width:90%;margin:14px auto 0}
+#ui .cap{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;margin:20px 2px 6px;color:#ffead6}
+#ui .split{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;padding:13px 0;border-bottom:1px solid #fff3}
+#ui .split b{text-align:right}
+#ui .row{display:flex;align-items:center;justify-content:space-between;text-align:left;background:#2f081fa1;border-radius:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:13px}
+#ui .row small{font-size:14px;color:#ffe5d0}
+#ui .compact{margin:0;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;font-size:14px}
+#ui .compact svg{height:20px;width:20px}
+#ui .sheet .duo button{width:auto;font-size:14px}
+#ui .center{text-align:center}
+#ui .grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+#ui .grid button{min-height:38px;padding:0;margin:0;width:100%;border:0;font-size:15px;background:transparent}
+#ui .grid .period{background:#a4475c}
+#ui .grid .date{outline:1px solid #fff;color:white}
+#ui .grid .picked{background:#ffe0bf;color:#480c20}
+#ui .badge{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:#ffe5c1;font-weight:600}
+#ui .check{font-size:44px;font-weight:300}
+#ui h2{display:block;font-size:25px;margin:12px 0}
+#ui .newpage{animation:appear .22s ease-out}
+@keyframes appear{from{transform:translateY(5px);opacity:.6}}
+@media(prefers-reduced-motion:reduce){#ui .newpage{animation:none}}
+@media(max-height:740px){#ui .intro{padding-top:0}#ui .sun .window{width:145px;height:145px;margin:auto auto 9px}#ui .sun{width:200px;padding-bottom:23px}}
+.new #ui:not(.bare){bottom:calc(83px + max(12px,env(safe-area-inset-bottom)));padding-bottom:12px;scroll-padding-bottom:10px}
+#ui .sun .window{background:radial-gradient(circle at 34% 13%,#ffffff32,transparent 46%),linear-gradient(160deg,#fff2,transparent 78%,#ffc2974a);backdrop-filter:saturate(135%) brightness(1.14);-webkit-backdrop-filter:saturate(135%) brightness(1.14)}
+#ui .sun{background:linear-gradient(165deg,#ffffff27,transparent 39%,#3c0d20ab 55%,#381321d9 84%,#ffdcbc82)}
+#ui .sun span{font-weight:500;text-shadow:0 1px 6px #1a0017}
+#ui .hero h3{font-size:29px}
+#ui .sheet .duo button{min-width:0}
+#ui .hero .orb{box-shadow:inset 0 0 7px #fff,0 0 0 10px #ffffff29,0 0 0 11px #ffffff9e,0 12px 40px #4514236b}
+#ui .rail button{position:relative}
+#ui .rail span{line-height:1.2}
+@media(min-height:740px) and (max-height:900px){#ui .sun .window{width:165px;height:165px}#ui .sun{width:195px;margin:12px auto;padding-bottom:23px}#ui .sun b{font-size:43px}}
+@media(max-height:740px){
+#ui .sun{padding:9px 8px 18px;margin:9px auto;width:178px}
+#ui .sun .window{width:116px;height:116px;margin-bottom:5px}
+#ui .sun b{font-size:37px}
+#ui .sun span{font-size:14px}
+#ui .sun button{font-size:14px;padding:7px 3px;margin-top:8px;min-height:44px}
+#ui .rail{margin:6px 0}
+#ui .fine{margin:8px 0}
+#ui .choice b{font-size:16px}
+#ui .choice{padding:11px}
+}
+#ui select{background:#fff1e4;color:#520d28;border-radius:14px;font:inherit;padding:10px;width:100%;border:none}
+#ui .bar .compact{max-width:70%}
+#ui .folio{display:flex;gap:7px;margin:15px auto 20px;justify-content:center}
+#ui .folio span{flex:1;max-width:52px;height:5px;background:#fff4;border-radius:6px}
+#ui .folio .read{background:#ffdfb8}
+#ui .sun b{letter-spacing:-1px}
+#ui small{overflow-wrap:anywhere}
+#ui .sun #simLeft{font-size:37px}
+@media(max-height:740px){#ui .sun #simLeft{font-size:31px}}
+</style></head><body class="new"><div id="phone"><div id="ui"></div><div id="dock"></div></div><script>const names=['Фаджр','Зухр','Аср','Магриб','Иша'], now=['05:42','12:30','14:54','16:32','18:40'], next=['Восход','Аср','Магриб','Иша','Фаджр'], at=['07:11','14:22','16:18','17:52','05:30'],left=['01:29','01:52','01:24','01:20','10:50'], tabs=['Сегодня','План','Календарь','Виджет','Уведомление','В пути'],done=new Set()
 const pos=[.12,25.05,50,74.95,99.88]
 phone.insertAdjacentHTML('afterbegin',names.map((_,j)=>'<div class="sky" style="--pos:'+pos[j]+'%"></div>').join(''))
 function btn(s,a,k=''){return '<button class="'+k+'" onclick="'+a+';paint()">'+s+'</button>'}
@@ -83,32 +182,12 @@ let title='<h4>Осталось '+count+' дня</h4>'
 let r=btn('Вернуться к плану','step=0','alt')
 let a=step===0?'<div class=ring style="background:radial-gradient(circle,#481426 61%,transparent 62%),conic-gradient(#ecad92 '+(7-count)/7*100+'%,#fff4 0)"><strong>'+count+' дня</strong>Осталось из 7</div>'+btn('Как посчитано?','step=1','alt')+'<p>Ближайший день · '+days[0]+' декабря</p>'+btn(rem?'Напоминание включено':'Напомнить накануне','rem=!rem','alt')+btn('Подобрать под смены','step=2'):
 step===1?'<h4>Как получился остаток</h4><p>7 пропущенных дней поста</p><p>Восполнено в декабре<br>2, 6, 10'+(extra?', 13':'')+'</p><h4>7 − '+(7-count)+' = '+count+' дня</h4><p>Будущие даты не вычитаются из остатка.</p>'+btn(extra?'Отменить отметку за 13-е':'Восполнено 13 декабря','extra=!extra')+r:
-step===2?'<h4>Подбор под смены</h4><p>Пример графика 2/2. Выходные 17 и 18 декабря, затем каждые четыре дня.</p><p>Выбираем первый свободный день из каждой пары. Рейс исключаем по твоему желанию.</p>'+btn('Собрать план','step=3')+r:
+step===2?'<h4>Подбор под смены</h4><p>График 2/2. Выходные 17 и 18 декабря, затем каждые четыре дня.</p><p>Выбираем первый свободный день из каждой пары. Рейс исключаем по твоему желанию.</p>'+btn('Собрать план','step=3')+r:
 step===3?title+dates+'<p>Дни отдыха по графику 2/2. Смена даты в плане не меняет остаток.</p>'+(extra?'<p>За 13-е уже есть отметка. Для примера с рейсом отмени её в расчёте.</p>'+btn('Открыть расчёт','step=1'):btn(moved?'Отменить перенос':'Добавить рейс на 17-е',moved?'moved=false;step=3':'step=4'))+r:
 step===4?'<h4>17 декабря · рейс</h4><p>Астрахань - Махачкала</p><p>18 декабря тоже выходной. Перенести только 17-е? Даты 21, 25 и 29 останутся на месте.</p>'+btn('Перенести на 18-е','moved=true;step=5')+btn('Оставить 17-е','step=3','alt'):
 '<h4>План обновлён</h4>'+dates+'<p>Перенесли один день. Осталось 4 дня. Ничего не списано.</p>'+btn('Отменить перенос','moved=false;step=3')+r
 return '<div class="glass plan">'+a+'</div>'
 }
-function paint(){
- if(mode){special();return}
- document.body.className=''
- size()
-
-document.querySelectorAll('.sky').forEach((e,j)=>e.classList.toggle('vis',j===i))
-times.innerHTML=names.map((s,j)=>btn(s,'i='+j+';if(m!==3&&m!==4)m=0;later=false',i===j?'on':'')).join('')
-modes.innerHTML=[0,3,4,5].map(j=>btn(j===0?'Экран':tabs[j],'m='+j,(m===j||m<3&&j===0)?'on':'')).join('')
-guide.textContent=['Выбери намаз и посмотри, как меняется свет. Отметка появится и в виджете.','Нажми «Подобрать под смены», собери план и добавь рейс на 17-е.','Пример личного режима после разблокировки.','Отметь намаз и перейди в уведомление. Запись одна, её можно отменить.','Так выглядит раскрытое уведомление. На телефоне может потребоваться разблокировка.','Сценарий после выезда из Астрахани. Водителю стоит дождаться остановки.'][m]
-let n=names[i],ok=done.has(i),act=btn(ok?'Отменить отметку':'Отметить '+n,ok?'done.delete(i)':'done.add(i);later=false','act')
-let x='<div class="top '+([1,2].includes(i)?'light':'')+'"><div class=status><span>'+now[i]+'</span><span>5G　▰</span></div>'+(m<3?'<h3>'+['Сегодня','Мой план','Декабрь'][m]+'</h3>'+['Махачкала','Восполнение поста','Личный календарь'][m]:m===3?'<h3>14 декабря</h3>':'<div class=clock>'+now[i]+'</div>')+'</div>'
-if(m===0)x+='<div class="glass pill"><div class=lens style="--lp:'+([5.6,27.75,50,72.25,94.4][i])+'%"></div>'+(ok?n+' отмечен':'Сейчас '+n)+'<strong>'+left[i]+'</strong>'+['До восхода','До Асра','До Магриба','До Иша','До Фаджра'][i]+' · '+at[i]+act+'</div>'
-if(m===1)x+=plan()
-if(m===2)x+='<div class="glass panel"><div class=grid>'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс','',...Array.from({length:31},(_,k)=>k+1)].map(d=>'<span class="'+(d===14?'date':d>=7&&d<=11?'period':'')+'">'+d+'</span>').join('')+'</div></div><div class="glass panel">Цикл　 ·　 7 - 11 декабря</div>'
-if(m===3||m===4)x+='<div class="glass quick"><span class=small>А Д Ж Р　 /　 '+tabs[m]+'</span><b>'+n+(ok?' отмечен':'')+'</b>'+(later&&!ok?'Напомним через 10 минут':next[i]+' в '+at[i])+ '<br>'+act+(m===4&&!ok&&!later?btn('Через 10 мин','later=true'):'')+'</div>'
-if(m===5)x+='<div class="glass quick"><span class=small>А Д Ж Р　 /　 В пути</span>'+['<b>Выезд из Астрахани</b><p>Едешь в Махачкалу? На остановке проверь условия сафара.</p>'+btn('Проверить','road=1','act')+btn('Не сейчас','road=3'),'<b>Уточни поездку</b><p>Пример из плана поездки. Махачкала, 3 дня, ханафитский мазхаб. Это не второй дом. Ты уже за городской застройкой?</p>'+btn('Да, за городом','road=2','act')+btn('Пока нет','road=3'),'<b>Условия сафара</b><p>Проверь дальность пути, намерение и срок пребывания. Уточни у имама условия сокращения намазов. Время в пути зависит от текущего места.</p><p>Расписание и записи не изменены.</p>'+btn('К уведомлению','road=0','act'),'<b>Без изменений</b><p>Повторных подсказок для этой поездки не будет.</p>'+btn('Повторить демо','road=0','act')][road]+'</div>'
-if(m<3)x+='<div class="glass nav">'+tabs.slice(0,3).map((s,j)=>btn(s,'m='+j,j===m?'sel':'')).join('')+'</div>'
-ui.innerHTML=x
-}
-function size(){let z=Math.min(1,(innerWidth-14)/360,innerWidth<=780?Math.max(.79,(innerHeight-(mode?18:180))/742):1);phone.style.transform='scale('+z+')';stage.style.width=z*360+'px';stage.style.height=z*742+'px'}const paths=['menu','quiet','meaning','family','goals','help','price']
 let mode='',q=0,fam=0,lesson=0,round=0,age=0,wrong=false,goal=-1,faq=-1,year=false,gift=false,tariff='',note='',sound='',rec=null,serial=0,message='',started=0,quietTimer
 const learned=new Set(),tasks=new Set(),shared=new Set()
 const signs=[
@@ -120,20 +199,11 @@ function icon(j){return '<svg aria-hidden="true" viewBox="0 0 32 32">'+signs[j]+
 function safe(v){const e=document.createElement('span');e.textContent=v;return e.innerHTML}
 function halt(){serial++;if(rec){let temp=rec;rec=null;if(temp.state!=='inactive')temp.stop();temp.stream.getTracks().forEach(t=>t.stop())}}
 function clearNote(){halt();if(sound)URL.revokeObjectURL(sound);sound='';note='';q=0;message=''}
-function go(p){
- halt();message='';clearInterval(quietTimer)
- mode=paths.includes(p)?p:''
- if(!mode){m=p==='plan'?1:0;if(p==='plan')step=0}
- if(location.hash!=='#'+p)history.pushState(null,'','#'+p)
- paint()
-}
-onpopstate=()=>go(location.hash.slice(1)||'menu')
 function B(label,action,kind='primary'){return btn(label,action,kind)}
 function link(label,url){return '<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+'</a>'}
 function sheet(content){return '<section class="glass sheet">'+content+'</section>'}
 function duo(a,b){return '<div class="duo">'+a+b+'</div>'}
 function entry(j,title,detail,p){return '<button class="choice glass" onclick="go(\''+p+'\')"><span class=symbol>'+icon(j)+'</span><span><b>'+title+'</b><small>'+detail+'</small></span></button>'}
-function menu(){return '<div class=menuIntro><div class=lead>Аджр</div>С чего начнём?</div><div class=links>'+entry(0,'Тишина',q?'Вернуться к паузе':'Оставить дела на потом','quiet')+entry(1,'Осознанный намаз','Смысл слов Аль-Фатихи','meaning')+entry(2,'Вместе с семьёй','Разговор и задание для двоих','family')+entry(3,'Мой день','Намазы, план, виджет и поездки','today')+'</div>'+duo(B('Мои цели',"go('goals')",'plain'),B('Вопросы',"go('help')",'plain'))+duo(B('План постов',"go('plan')",'plain'),B('Тарифы',"go('price')",'plain'))+'<p class=fine>Демо · Данные исчезнут при обновлении</p>'}
 async function record(){
  if(rec){halt();message='Запись готовится';return}
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){message='Запиши мысль текстом или используй диктовку клавиатуры.';return}
@@ -173,31 +243,180 @@ const stories=[
 ['Бережное слово','Одноклассник ошибся при чтении, и над ним засмеялись. Как его поддержать?',['Предложить читать вместе','Сказать, что ошибки бывают'],['Прочитайте по очереди по одной строке.','Расскажите друг другу, чему учились на ошибках.'],'Какие слова тебе самому помогли бы?']]
 let pick=0
 function family(){
- let [name,story,opts,acts,ask]=stories[age]
- if(!fam)return sheet('<div class=orb style="width:92px;height:92px;margin:0 auto 16px">'+icon(2)+'</div><h4>Один экран на двоих</h4><p>Выбери возраст ребёнка. Прочитайте историю и выполните задание вместе.</p>'+B('5 - 7 лет · Помощь','age=0;fam=1')+B('8 - 11 лет · Поддержка','age=1;fam=1','alt')+'<p class=fine>Без имён и оценок · Пройдено '+shared.size+' из 2</p>')
- return sheet('<div class=fine>'+name+' · '+(fam===4?'Итог':fam+' из 3')+'</div>'+(fam===1?'<h4>Прочитай ребёнку</h4><p class=fine>'+link(age?'О добром слове · Коран 17:53':'О взаимопомощи · Коран 5:2',age?'https://quran.com/17/53':'https://quran.com/5/2')+'</p><p>'+story+'</p>'+opts.map((s,j)=>B(s,'pick='+j+';fam=2','alt')).join(''):fam===2?'<h4>Вы выбрали</h4><p>'+opts[pick]+'</p><h4>'+ask+'</h4><p>Пусть сначала ответит ребёнок, потом взрослый.</p>'+B('Обсудили','fam=3'):fam===3?'<h4>Теперь попробуйте</h4><p>'+acts[pick]+'</p>'+B('Сделали вместе','shared.add(age);fam=4'):'<h4>Спасибо за время вместе</h4><p>Занятий пройдено · '+shared.size+' из 2</p>'+B('Другая история','age=1-age;fam=1'))+B('Выбрать возраст','fam=0','alt'))
+ let [name,story,opts,acts,ask]=stories[age]; if(age===2&&!familyAccess()){age=0;fam=0;return family()}
+ if(!fam)return sheet('<div class=orb style="width:92px;height:92px;margin:0 auto 16px">'+icon(2)+'</div><h4>Один экран на двоих</h4><p>Выбери возраст ребёнка. Прочитайте историю и выполните задание вместе.</p>'+B('5 - 7 лет · Помощь','age=0;fam=1')+B('8 - 11 лет · Поддержка','age=1;fam=1','alt')+'<p class=fine>Без имён и оценок · Пройдено '+shared.size+' из 3</p>'+bonus())
+ return sheet('<div class=fine>'+name+' · '+(fam===4?'Итог':fam+' из 3')+'</div>'+(fam===1?'<h4>Прочитай ребёнку</h4><p class=fine>'+age===2?'Вечернее занятие':link(age?'О добром слове · Коран 17:53':'О взаимопомощи · Коран 5:2',age?'https://quran.com/17/53':'https://quran.com/5/2')+'</p><p>'+story+'</p>'+opts.map((s,j)=>B(s,'pick='+j+';fam=2','alt')).join(''):fam===2?'<h4>Вы выбрали</h4><p>'+opts[pick]+'</p><h4>'+ask+'</h4><p>Пусть сначала ответит ребёнок, потом взрослый.</p>'+B('Обсудили','fam=3'):fam===3?'<h4>Теперь попробуйте</h4><p>'+acts[pick]+'</p>'+B('Сделали вместе','shared.add(age);fam=4'):'<h4>Спасибо за время вместе</h4><p>Занятий пройдено · '+shared.size+' из 3</p>'+B('Другая история','age=age===0?1:0;fam=1'))+B('Выбрать возраст','fam=0','alt'))
 }
 const tracks=[['Понимать намаз',['Разобрать фразу','Вспомнить без подсказки','Повторить завтра']],['Больше времени семье',['Выбрать историю','Обсудить вместе','Помочь кому-то дома']],['Вернуться к постам',['Сверить остаток','Выбрать день','Проверить напоминание']]]
 function goals(){
- if(goal<0)return sheet('<h4>Что тебе важно сейчас?</h4>'+tracks.map(([s],j)=>B(s,'goal='+j,'alt')).join('')+'<p class=fine>Три примера личного плана. Отметки ставишь сам.</p>')
+ if(goal<0)return sheet('<h4>Что тебе важно сейчас?</h4>'+tracks.map(([s],j)=>B(s,'goal='+j,'alt')).join('')+'<p class=fine>Прогресс можно отмечать вручную.</p>')
  let [t,steps]=tracks[goal]
  return sheet('<h4>'+t+'</h4>'+steps.map((s,j)=>{let k=goal*3+j;return B((tasks.has(k)?'✓ ':'○ ')+s,'tasks.has('+k+')?tasks.delete('+k+'):tasks.add('+k+')','alt')}).join('')+B('Перейти к занятию',"go('"+['meaning','family','plan'][goal]+"')")+B('Сменить цель','goal=-1','alt'))
 }
 const faqs=[['Не помню число пропусков','Отдели точные даты от примерной оценки. Вопрос о том, как поступить при сомнении, лучше уточнить у учёного своей школы.'],['Что меняется во время цикла?','За подтверждённый период менструации пропущенные дни поста Рамадана восполняют, намазы за этот период не восполняют. Пограничные случаи стоит обсудить отдельно.'],['Я выехал из города','Граница города сама по себе не даёт ответа. Важны направление, намерение и срок. В демо есть пример поездки.']]
-function helpView(){return sheet(faq<0?'<h4>Выбери ситуацию</h4>'+faqs.map(([t],j)=>B(t,'faq='+j,'alt')).join('')+'<p class=fine>Справочные примеры. Нет отправки вопросов или личных данных.</p>':'<h4>'+faqs[faq][0]+'</h4><p>'+faqs[faq][1]+'</p>'+(faq===1?'<p>'+link('Сахих Муслим 335c','https://sunnah.com/muslim:335c')+'</p>':faq===2?B('Посмотреть пример',"go('today');m=5;road=0"):B('К плану',"go('plan')"))+B('Все вопросы','faq=-1','alt'))}
-function prices(){return sheet(tariff?'<h4>'+tariff+'</h4><p>'+(gift?'Подарок на выбранный период. Ссылка не создаётся.':'Так будет выглядеть выбор тарифа.')+'</p><p>Демо. Без оплаты и продления.</p>'+B('Назад',"tariff=''"):'<h4>Аджр · Бесплатно</h4><p class=fine>Дневник, виджеты, тишина и первые уроки</p>'+duo(B('Месяц','year=false',year?'alt':'primary'),B('Год','year=true',year?'primary':'alt'))+['Плюс','Семья'].map((t,j)=>{let l=t+' · '+(year?[1190,2390]:[149,299])[j]+' ₽ '+(year?'в год':'в месяц');return '<p>'+['Личные программы и повторение','До пяти профилей и занятия с детьми'][j]+'</p>'+B(l,"tariff='"+l+"'")}).join('')+B(gift?'✓ В подарок':'Выбрать в подарок','gift=!gift','alt')+'<p class=fine>Демо · Без списаний</p>')}
-function special(){
- clearInterval(quietTimer)
- document.body.className='new';size()
- let k=paths.indexOf(mode)
- document.querySelectorAll('.sky').forEach((e,j)=>e.classList.toggle('vis',j===[3,4,0,2,3,4,3][k]))
- guide.textContent=['Выбери режим на экране телефона.','Отложи мысль и вернись к ней в конце паузы.','Узнай смысл трёх фраз и проверь себя.','Попробуйте пройти занятие вдвоём.','Выбери цель и отметь первые шаги.','Короткие ответы на личные вопросы.','Пример выбора тарифа без списаний.'][k]
- ui.innerHTML=(k?'<div class=bar>'+B('Все режимы',"go('menu')",'plain')+'<span>Аджр · Демо</span></div><h3>'+['','Тишина','Осознанный<br>намаз','Вместе с семьёй','Мои цели','Вопросы','Тарифы'][k]+'</h3>':'')+[menu,quiet,meaning,family,goals,helpView,prices][k]()
- ui.scrollTop=0
+function helpView(){return sheet(faq<0?'<h4>Выбери ситуацию</h4>'+faqs.map(([t],j)=>B(t,'faq='+j,'alt')).join('')+'<p class=fine>Справочные примеры. Нет отправки вопросов или личных данных.</p>':'<h4>'+faqs[faq][0]+'</h4><p>'+faqs[faq][1]+'</p>'+(faq===1?'<p>'+link('Сахих Муслим 335c','https://sunnah.com/muslim:335c')+'</p>':faq===2?B('Посмотреть пример',"road=0;go('travel')"):B('К плану',"go('plan')"))+B('Все вопросы','faq=-1','alt'))}
+const KEY='ajr.path5',cities=['Махачкала','Астрахань','Казань','Москва','Без города'],schools=['Пока не знаю','Ханафитский','Шафиитский','Маликитский','Ханбалитский']
+const interests=['Понимать слова намаза','Восполнять посты','Заниматься с ребёнком','Сосредоточиться перед намазом']
+const levels=['Бесплатно','Плюс','Семья']
+let state={ready:false,save:true,interest:0,school:0,city:0,level:0,annual:false,until:0,renew:false,people:1,who:0,history:[],theme:2,opened:false,practice:[],memberProgress:{}}
+let storageError=false,store
+try{store=localStorage;Object.assign(state,JSON.parse(store.getItem(KEY)||'{}'))}catch(e){storageError=true}
+let i=state.theme,m=0,rem=state.rem??true,road=0,later=false,select=1,review=0,reviewed=0,miss=false,joining=false,benefit='',failure=false,checkoutStart=0,editing=false,seen='',lastY=0,selectedDate=14,hide=false
+let draft={...state},previous=[],panelDay=new Set([7,8,9,10,11])
+const member=()=>state.who?'Профиль '+(state.who+1):'Основной профиль'
+function loadProgress(){
+ let stats=state.memberProgress[state.who]||{}
+ for(let [set,key] of [[learned,'learned'],[tasks,'tasks'],[shared,'shared'],[done,'done']]){set.clear();for(let n of stats[key]||[])set.add(n)}
+ goal=stats.goal??[0,2,1,-1][state.interest];round=learned.size===3?3:0;lesson=Math.max(0,cards.findIndex((_,n)=>!learned.has(n)));wrong=false;fam=0;age=0;extra=!!stats.extra;moved=!!stats.moved;step=0;rem=stats.rem??true;review=0;reviewed=0;miss=false;later=false;clearNote()
 }
-onresize=size
+function persist(){
+ if(!state.ready)return
+ state.theme=i
+ state.memberProgress[state.who]={learned:[...learned],tasks:[...tasks],shared:[...shared],done:[...done],goal,extra,moved,rem}
+ try{if(state.save)store.setItem(KEY,JSON.stringify(state));else store?.removeItem(KEY)}catch{storageError=true}
+}
+function familyAccess(){return state.level===2}
+const navs=['today','plan','study','profile'],titles={today:'Сегодня',plan:'План',study:'Занятия',profile:'Профиль',quiet:'Тишина',meaning:'Осознанный намаз',family:'Вместе с семьёй',goals:'Мои цели',help:'Вопросы',price:'Подписка',checkout:'Подтверждение',success:'Готово',manage:'Моя подписка',travel:'В пути',calendar:'Календарь',widget:'Виджет',notification:'Уведомление',review:'Повторение',people:'Профили',cancel:'Отключить продление?',reset:'Сбросить данные?',failure:'Оплата не прошла',quick:'Быстрые действия',privacy:'Данные на устройстве'}
+const introPages=['welcome','intent','city','school','save'],first=location.hash.slice(1)
+let target=Object.hasOwn(titles,first)&&!['success','checkout','cancel','failure','reset'].includes(first)?first:'today'
+const welcomeMode=()=>introPages.includes(mode)
+function go(page,replace=false){
+ if(page==='menu')page='today'
+ if(!Object.hasOwn(titles,page)&&!introPages.includes(page))page='today'
+ if(!state.ready&&!introPages.includes(page))page='welcome';if(state.ready&&!editing&&introPages.includes(page))page='today'
+ if(page==='review'&&!state.level)page='price'
+ if(page==='people'&&!familyAccess())page='price'
+ if(page==='price'&&mode!=='checkout'&&mode!=='failure'){year=state.level?state.annual:false;select=benefit==='family'||(state.interest===2&&!benefit)||familyAccess()?2:1;gift=false;failure=false}
+ if(page==='plan')step=0
+ if(page==='people')benefit='';if(page==='today'||page==='profile')benefit=''
+ if(page==='travel')road=0; if(page==='calendar')selectedDate=14
+ if(page!=='quiet')halt()
+ if(mode!==page){if(!replace&&mode&&mode!=='success'&&mode!=='checkout'&&mode!=='failure')previous.push(mode);mode=page;history[replace?'replaceState':'pushState'](null,'','#'+page);ui.scrollTop=0}
+ paint()
+}
+function back(){if(previous.length){let p=previous.pop();go(p,true)}else go(state.ready?'today':'welcome',true)}
+onpopstate=()=>{let p=location.hash.slice(1);previous.pop();if(state.ready&&introPages.includes(p)||['success','checkout','cancel','failure'].includes(p))p='today';go(p||'today',true)}
+function doneSetup(){
+ Object.assign(state,{ready:true,save:draft.save,city:draft.city,interest:draft.interest,school:draft.school})
+ goal=[0,2,1,-1][state.interest];previous=[];go(editing?'profile':target,true);editing=false
+}
+function startEdit(){draft={...state};editing=true;go('intent')}
+function option(title,info,active,action){return B('<span>'+title+(info?'<small>'+info+'</small>':'')+'</span><i></i>',action,'wide opt'+(active?' chosen':''))}
+function action(title,page,kind='primary'){return B(title,"go('"+page+"')",'wide '+kind)}
+function small(t){return '<p class="fine">'+t+'</p>'}
+function head(t){return '<h3>'+t+'</h3>'}
+function topbar(s){return '<div class=bar>'+B('‹ Назад','back()','compact plain')+'<span>'+s+'</span></div>'}
+function info(title,val){return '<div class=split><span>'+title+'</span><b>'+val+'</b></div>'}
+function onboard(){
+ if(mode==='welcome')return '<div class="hero"><div class=orb>'+icon(0)+'</div><h1>Аджр</h1><p>Время для намаза,<br>понимания и близких</p></div><div class=startFoot>'+action('Начать','intent')+B('Пропустить настройку','draft.save=false;doneSetup()','wide sub')+small('Без регистрации · Пробная версия<br>Время намазов условное')+'</div>'
+ let j=introPages.indexOf(mode),key=['','interest','city','school','save'][j]
+ let opts=[[],interests,cities,schools,['Только до перезагрузки','На этом устройстве']][j]
+ return '<div class=bar>'+B('‹ Назад',editing&&j===1?"editing=false;go('profile')":"go('"+introPages[j-1]+"',true)",'plain')+'<b>Аджр</b><span>'+j+' из 4</span></div><div class=progress>'+[1,2,3,4].map(v=>'<span class="'+(v<=j?'fill':'')+'"></span>').join('')+'</div><div class=intro>'+head(['','С чего начнём?','Какой город показать?','Какого мазхаба ты придерживаешься?','Сохранить прогресс?'][j])+'<p>'+['','Выбери одну цель. Её можно изменить в профиле.','Геолокация не нужна. Расписание в прототипе учебное для всех городов.','Для личного профиля. Если сомневаешься, пропусти этот выбор.','Выбери, где хранить ответы, отметки, уроки и тестовую подписку.'][j]+'</p></div>'+opts.map((t,v)=>option(t,j===4?['Для общего телефона','В памяти браузера до сброса'][v]:'',+draft[key]===v,'draft.'+key+'='+(j===4?!!v:v))).join('')+(j===4?small('Записи доступны тем, у кого есть доступ к этому браузеру. Заметки и даты цикла не сохраняются. Используй тестовые данные.'):'')+'<div class=startFoot>'+B(j===4?(editing?'Сохранить изменения':'Открыть мой день'):'Продолжить',j===4?'doneSetup()':"go('"+introPages[j+1]+"')",'wide primary')+'</div>'
+}
+const routes=['meaning','plan','family','quiet']
+let clockStart=Date.now(),clockSlot=-1
+function sim(){
+ if(clockSlot!==i){clockStart=Date.now();clockSlot=i}
+ const mins=t=>Number(t.slice(0,2))*60+Number(t.slice(3))
+ const pad=v=>String(v).padStart(2,'0')
+ const format=n=>pad(Math.floor(n/60)%24)+':'+pad(n%60)
+ const delta=Math.max(0,Math.floor((Date.now()-clockStart)/1000))%(mins(left[i])*60)
+ const secs=mins(left[i])*60-delta
+ return {time:format(mins(now[i])+Math.floor(delta/60)),remaining:format(Math.floor(secs/60))+':'+pad(secs%60)}
+}
+setInterval(()=>{if(mode==='today'){let t=sim(),n=document.getElementById('simNow'),l=document.getElementById('simLeft');if(n)n.textContent=t.time;if(l)l.textContent=t.remaining}},1000)
+function dayrail(){return '<div class=rail>'+names.map((n,j)=>B(n+'<span>'+(done.has(j)?'✓':'·')+'</span>',"i="+j+";later=false",i===j?'now':'')).join('')+'</div>'}
+function day(){
+ let active=state.interest, j=routes[active],progress=[learned.size+' из 3 фраз','Осталось '+(extra?3:4)+' дня',shared.size+' из 3 занятий',q?'Вернуться к паузе':'Отложить мысль'][active]
+ return '<div class=bar><b>Аджр</b>'+B(cities[state.city]+' · 14 дек.',"startEdit();go('city',true)",'compact plain')+'</div>'+dayrail()+'<div class="glass sun"><div class=window style="--pos:'+pos[i]+'%"></div><span>'+names[i]+(done.has(i)?' отмечен':' · <span id=simNow>'+sim().time+'</span>')+'</span><b id=simLeft>'+sim().remaining+'</b><span>'+next[i]+' в '+at[i]+'</span>'+B(done.has(i)?'Отменить отметку':'Отметить '+names[i],"done.has(i)?done.delete(i):done.add(i);later=false",'wide cta')+'</div>'+small('Пример расписания · Время условное')+entry([1,3,2,0][active],interests[active],progress,j)+duo(action('Тишина','quiet','plain'),action('Подписка','price','plain'))+action('Виджет и уведомление','quick','plain')
+}
+function plans(){return head('Мой план')+duo(action('Календарь','calendar','plain'),action('В пути','travel','plain'))+plan()+entry(3,'Мои цели',tasks.size+' шагов отмечено','goals')}
+function cal(){
+ return sheet('<h4>Декабрь 2026</h4><div class=grid>'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс',''].map(t=>'<span>'+t+'</span>').join('')+Array.from({length:31},(_,j)=>j+1).map(d=>B(d,'selectedDate='+d,selectedDate===d?'picked':!hide&&panelDay.has(d)?'period':d===14?'date':'day')).join('')+'</div>'+small(selectedDate+' декабря · '+([...(extra?[2,6,10,13]:[2,6,10])].includes(selectedDate)?'Пост восполнен':[(extra?0:moved?18:17),21,25,29].includes(selectedDate)?'План поста':selectedDate===14?'Намазы '+done.size+' из 5':'Без записей о посте'))+(!hide?B(panelDay.has(selectedDate)?'Убрать день цикла':'Отметить день цикла','panelDay.has(selectedDate)?panelDay.delete(selectedDate):panelDay.add(selectedDate)','alt'):'')+B(hide?'Показать цикл':'Скрыть цикл','hide=!hide','alt')+small('Пример цикла. Даты сбрасываются после перезагрузки и не влияют на счётчик постов.'))
+}
+function quick(){
+ let m=mode==='travel'?5:mode==='widget'?3:4,n=names[i],ok=done.has(i),x='',act=B(ok?'Отменить отметку':'Отметить '+n,ok?'done.delete(i)':'done.add(i);later=false','act')
+ if(m===3||m===4)x+='<div class="glass quick"><span class=small>А Д Ж Р　 /　 '+tabs[m]+'</span><b>'+n+(ok?' отмечен':'')+'</b>'+(later&&!ok?'Напомним через 10 минут':next[i]+' в '+at[i])+ '<br>'+act+(m===4&&!ok&&!later?btn('Через 10 мин','later=true'):'')+'</div>'
+if(m===5)x+='<div class="glass quick"><span class=small>А Д Ж Р　 /　 В пути</span>'+['<b>Выезд из Астрахани</b><p>Едешь в Махачкалу? На остановке проверь условия сафара.</p>'+btn('Проверить','road=1','act')+btn('Не сейчас','road=3'),'<b>Уточни поездку</b><p>Махачкала, 3 дня. Профиль · '+schools[state.school]+'. Это не второй дом. Ты уже за городской застройкой?</p>'+btn('Да, за городом','road=2','act')+btn('Пока нет','road=3'),'<b>Условия сафара</b><p>Проверь дальность пути, намерение и срок пребывания. Уточни у имама условия сокращения намазов. Время в пути зависит от текущего места.</p><p>Расписание и записи не изменены.</p>'+btn('К уведомлению','road=0','act'),'<b>Без изменений</b><p>Повторных подсказок для этой поездки не будет.</p>'+btn('Повторить демо','road=0','act')][road]+'</div>'
+
+ return (m<5?dayrail():'')+x+small('Имитация · Без системных уведомлений и геолокации')+action('Вернуться к намазам','today','plain')
+}
+stories.push(['Благодарность','Кто-то дома сделал для тебя что-то хорошее. Как ты скажешь спасибо?',['Сказать словами','Нарисовать открытку'],['Вместе поблагодарите близкого за конкретное дело.','Сделайте маленькую открытку и подарите её.'],'Как тебе самому приятно получать благодарность?'])
+function bonus(){return familyAccess()?B('Новое · Благодарность','age=2;fam=1'):B('Благодарность · Семья',"offer('family')",'alt')}
+function studies(){return head('Занятия')+entry(1,'Осознанный намаз',learned.size+' из 3 фраз · Аль-Фатиха','meaning')+entry(2,'Вместе с семьёй',shared.size+' из 3 историй','family')+entry(0,'Тишина',q?'Вернуться к паузе':'Время без отвлечений','quiet')+entry(3,'Мои цели','Отметь пройденные шаги','goals')+sheet('<h4>Повторение на слух и по памяти</h4><p>Вспомни смысл трёх фраз в обратном порядке. Аудио доступно по ссылке на аят.</p>'+B(state.level?'Начать повторение':'Открыть с Плюс',state.level?"go('review')":"offer('review')"))}
+function recall(){if(review===3)return sheet('<h4>Три фразы повторены</h4><p>С первой попытки · '+reviewed+' из 3</p>'+B('Повторить ещё раз','review=reviewed=0;miss=false')+action('К занятиям','study','alt'))
+ let a=cards[2-review];return sheet('<p>Фраза '+(review+1)+' из 3</p><div class=arabic lang=ar>'+a[1]+'</div>'+cards.map((item,j)=>B(item[2],j===2-review?'if(!miss)reviewed++;review++;miss=false':'miss=true','alt')).join('')+(miss?small('Попробуй ещё раз'):'')+link('Слушать аят на Quran.com','https://quran.com/1/'+a[0]))}
+function profile(){return head('Профиль')+sheet('<h4>'+member()+'</h4>'+info('Город',cities[state.city])+info('Мазхаб',schools[state.school])+info('Моя цель',interests[state.interest])+B('Изменить ответы','startEdit()','alt'))+entry(0,'Аджр · '+levels[state.level],state.level?'Управлять подпиской':'Сравнить тарифы',state.level?'manage':'price')+entry(2,'Семейные профили',familyAccess()?state.people+' из 5':'Доступны с тарифом «Семья»',familyAccess()?'people':'price')+duo(action('Вопросы','help','plain'),action('Мои данные','privacy','plain'))+small('Веб-прототип · Без реальных платежей')}
+function people(){return sheet('<h4>На этом устройстве</h4>'+Array.from({length:state.people},(_,j)=>B((j?'Профиль '+(j+1):'Основной профиль')+(j===state.who?' · активен':''),'switchUser('+j+')',j===state.who?'primary':'alt')).join('')+(state.people<5?B('Добавить профиль','state.people++;switchUser(state.people-1)'):'')+small('У каждого свои отметки и уроки. Настройки и подписка общие. Профили не защищены паролем.'))}
+function switchUser(j){panelDay=new Set([7,8,9,10,11]);hide=false;persist();state.who=j;loadProgress();go('today')}
+function offer(what){benefit=what;go('price')}
+function price(){return (year?[0,1190,2390]:[0,149,299])[select]}
+function span(){return year?'год':'месяц'}
+function endDate(){let t=new Date(),d=t.getDate();t.setDate(1);t.setMonth(t.getMonth()+(year?12:1));t.setDate(Math.min(d,new Date(t.getFullYear(),t.getMonth()+1,0).getDate()));return +t}
+function dateText(d){return new Date(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}
+function pricing(){
+ return '<p>Дневник, тишина и первые занятия доступны бесплатно.</p>'+duo(B('Месяц','year=false','wide '+(!year?'primary':'plain')),B('Год','year=true','wide '+(year?'primary':'plain')))+[1,2].map(j=>option('<b>'+levels[j]+' · '+(year?[0,1190,2390]:[0,149,299])[j]+' ₽ за '+span()+'</b>',j===1?'Повторение фраз и личная тренировка':'Всё из Плюс, ещё одна история и до пяти профилей',j===select,'select='+j)).join('')+small(year?'Экономия '+(select===1?598:1198)+' ₽ за год по сравнению с 12 месяцами':'Можно выбрать годовую оплату')+B(gift?'✓ Выбрано в подарок':'Оформить в подарок','gift=!gift','wide plain')+(!gift&&state.level===select&&state.annual===year?action('Управлять подпиской','manage'):B('Продолжить · '+price()+' ₽',"go('checkout')",'wide primary'))+B(state.level?'Оставить текущий тариф':'Продолжить бесплатно',"benefit='';go('today')",'wide sub')+small('Пробная покупка · Карта не нужна')}
+function checkout(){
+ return sheet('<div class=badge>Тестовая покупка</div><h2>Аджр '+levels[select]+'</h2>'+info('Для кого',gift?'В подарок':'Для себя')+info('Период','1 '+span())+info('Стоимость',price()+' ₽')+info('К списанию','0 ₽')+(!gift?info('Продление',dateText(endDate())):'')+small(gift?'Имитация подарка. Получателю ничего не отправится.':'Автопродление имитируется. Реальных списаний не будет.'+(state.level?' После подтверждения текущий план заменится.':''))+B('Подтвердить покупку','buy()')+B('Изменить тариф',"go('price')",'alt')+B('Отменить покупку',"go('today')",'alt'))+B('Проверить отказ оплаты',"go('failure')",'wide sub')}
+function buy(){if(mode!=='checkout')return
+ if(!gift){
+ if(select===1&&state.who){persist();state.who=0;loadProgress()}
+ state.level=select;state.annual=year;state.until=endDate();state.renew=true
+ }
+ state.history.unshift([levels[select],price(),span(),gift]);state.history=state.history.slice(0,12)
+ previous=[];go('success',true)}
+function success(){
+ return '<div class=hero><div class=orb><span class=check>✓</span></div>'+head(gift?'Подарок оформлен':'Подключено · Аджр '+levels[state.level]+'')+small(gift?'Пробный подарок · Отправки нет':'Тестовая подписка · Списано 0 ₽')+'</div><div class=startFoot>'+(gift?action('Мои покупки','manage'):state.level===2?B('Открыть новое занятие',"age=2;fam=1;go('family')",'wide primary')+action('Добавить профиль','people','plain'):action('Открыть повторение','review'))+action('На главную','today','plain')+'</div>'}
+function manage(){
+ return sheet('<h4>Аджр · '+levels[state.level]+'</h4>'+(state.level?info('Период',state.annual?'Год':'Месяц')+info(state.renew?'Продление':'Доступ до',dateText(state.until))+B(state.renew?'Отключить продление':'Возобновить продление',state.renew?"go('cancel')":'state.renew=true','alt'):'')+action('Выбрать тариф','price')+small('Тестовый доступ · Списаний нет'))+(state.history.length?sheet('<h4>История покупок</h4>'+state.history.map(([n,v,p,g])=>info(n+(g?' · подарок':''),v+' ₽ / '+p)).join('')+small('Все покупки пробные')):'')}
+function privacy(){return sheet('<h4>'+(state.save&&!storageError?'В этом браузере':'До перезагрузки')+'</h4><p>Сохраняются ответы, отметки, прогресс и тестовые покупки, если выбран режим сохранения. На общем устройстве используй вымышленные данные.</p>'+B('Изменить хранение',"draft={...state};editing=true;go('save')",'alt')+action('Сбросить и начать заново','reset','alt'))}
+function resetAll(){state.ready=false;clearNote();try{store.removeItem(KEY)}catch{}history.replaceState(null,'','#welcome');location.reload()}
+function contents(){
+ switch(mode){
+ case 'today':return day()
+ case 'plan':return plans()
+ case 'profile':return profile()+(state.level? '':state.history.length?action('История покупок','manage','plain'):'')
+ case 'study':return studies()
+ case 'people':return people()
+ case 'calendar':return cal()
+ case 'quick':return sheet('<h4>Отметки без входа</h4><p>Открой пример виджета или уведомления. Отметка появится на главном экране.</p>'+action('Виджет','widget')+action('Уведомление','notification','alt'))
+ case 'widget':case 'notification':case 'travel':return quick()+(mode==='travel'?'':action(mode==='widget'?'Уведомление':'Виджет',mode==='widget'?'notification':'widget','plain'))
+ case 'quiet':return quiet()
+ case 'meaning':return '<div class=folio>'+cards.map((_,j)=>'<span class='+(learned.has(j)?'read':'empty')+'></span>').join('')+'</div>'+meaning()+B(state.level?'Повторение':'Повторение · Плюс',state.level?"go('review')":"offer('review')",'wide plain')
+ case 'review':return recall()
+ case 'family':return family()+(fam===4?bonus():'')
+ case 'help':return helpView()
+ case 'goals':return goals()
+ case 'price':return pricing()
+ case 'checkout':return checkout()
+ case 'success':return success()
+ case 'failure':return sheet('<h4>Попробовать ещё раз?</h4><p>Тестовый отказ. Доступ и данные не изменились.</p>'+action('Повторить','checkout')+action('Отменить','today','alt'))
+ case 'manage':return manage()
+ case 'privacy':return privacy()
+ case 'cancel':return sheet('<p>Доступ останется до '+dateText(state.until)+'. Учебный прогресс сохранится.</p>'+B('Отключить',"state.renew=false;go('manage')")+action('Оставить','manage','alt'))
+ case 'reset':return sheet('<p>Ответы, заметки, прогресс и тестовые покупки на этом устройстве будут удалены.</p>'+B('Удалить и начать заново','resetAll()')+action('Оставить данные','profile','alt'))
+ }
+}
+const navIcons=['<path d="M4 14 16 4l12 10v14h-9v-9h-6v9H4Z"/>','<rect x="4" y="6" width="24" height="22" rx="5"/><path d="M4 13h24M10 3v6m12-6v6M11 20l3 3 7-7"/>',signs[1],'<circle cx="16" cy="10" r="6"/><path d="M4 28a12 10 0 0 1 24 0"/>']
+function paint(){
+ clearInterval(quietTimer)
+ let old=seen,changed=seen!==mode;seen=mode
+ let y=changed?0:ui.scrollTop
+ let idx=welcomeMode()?3:['quiet','privacy'].includes(mode)?4:mode==='meaning'?0:['today','widget','notification','plan'].includes(mode)?i:mode==='family'?2:3
+ document.querySelectorAll('.sky').forEach((el,j)=>el.classList.toggle('vis',j===idx))
+ let tab=navs.includes(mode)?mode:['plan','calendar','travel','goals'].includes(mode)?'plan':['family','study','meaning','review','quiet'].includes(mode)?'study':['widget','notification','quick'].includes(mode)?'today':'profile'
+ let bare=welcomeMode()||['checkout','failure','success','reset','cancel'].includes(mode)||mode==='quiet'&&q===1
+ ui.className=bare?'bare':''
+ let body=welcomeMode()?onboard():((navs.includes(mode)||mode==='success'?'':topbar('Аджр')+head(titles[mode]))+contents())
+ ui.innerHTML=(storageError?small('Сохранение недоступно · Режим до перезагрузки'):'')+body
+ dock.innerHTML=bare?'':'<div class="glass tabs">'+navs.map((n,j)=>B('<svg viewBox="0 0 32 32">'+navIcons[j]+'</svg>'+titles[n],"go('"+n+"')",tab===n?'selected':'tab')).join('')+'</div>'
+ ui.scrollTop=y
+ if(changed&&!matchMedia('(prefers-reduced-motion: reduce)').matches)ui.animate?.([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:180})
+ if(!welcomeMode())persist()
+}
+if(state.level&&Date.now()>=state.until){if(state.renew){year=state.annual;state.until=endDate()}else{state.level=0;state.who=0}}
+loadProgress()
 onpagehide=()=>{clearNote();clearInterval(quietTimer)}
 onpageshow=e=>{if(e.persisted)paint()}
-go(location.hash.slice(1)||'menu')
-
-</script></html>
+go(state.ready?target:'welcome',true)
+</script></body></html>
