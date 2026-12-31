@@ -5,11 +5,13 @@ main{padding:calc(16px + env(safe-area-inset-top)) 18px calc(112px + env(safe-ar
 nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:0;right:0;margin:auto;width:calc(100% - 24px);max-width:456px;padding:5px;background-color:#30091fe0;border-radius:35px;gap:1px;z-index:2}nav button{flex:1;padding:6px 0;font-size:12px;border-radius:29px}nav svg{display:block;margin:0 auto 4px}.center{text-align:center}.sub{margin:14px 0;color:var(--c);font-size:14px}.num{font-size:40px;letter-spacing:-1px;margin:10px 0}.line{padding:13px 0;border-bottom:1px solid #fff2}.muted{color:#f6ded5}.pill{padding:6px 10px;border-radius:16px;background:#ffffff1c;font-size:13px}.check{color:#ffebc2}.stamp{font-size:13px;display:flex;align-items:center;gap:7px;justify-content:center}.stamp:before,.stamp:after{content:'';width:24px;height:1px;background:#fff9}
 dialog{width:min(100%,480px);background:linear-gradient(135deg,#53223b,#260918);border:1px solid #fff4;border-radius:30px 30px 0 0;padding:22px 19px calc(20px + env(safe-area-inset-bottom));margin:auto auto 0;color:white;max-height:88dvh}dialog::backdrop{background:#16081599;backdrop-filter:blur(6px)}dialog h2{margin:0}dialog header{margin-bottom:16px}dialog button{margin:3px 0}dialog input,select{background:#3e162a;padding:10px;border:1px solid #fff3;border-radius:13px;min-height:44px}#toast{position:fixed;left:0;right:0;bottom:calc(95px + env(safe-area-inset-bottom));margin:auto;max-width:430px;width:93%;background:#fff0dc;color:#4a0b24;z-index:4;border-radius:22px;padding:4px 13px;font-size:14px;box-shadow:0 4px 20px #0005}#toast:empty{display:none}.demo{background:#240a1c99;border-radius:19px;padding:9px 12px;font-size:13px;text-align:center;margin:12px 0}.widget{margin:30px 0;padding:22px;background:linear-gradient(110deg,#26051cf5,#39132b77),var(--sky) var(--x) 45%/505% 255%;text-shadow:0 1px 5px #210916}.widget h2{margin:19px 0}.widget .primary{text-shadow:none}.lock{font-size:66px;font-weight:300;letter-spacing:-3px;margin:45px 0 24px}.edit{font-size:14px;text-decoration:underline;text-underline-offset:3px}.stack{display:grid;gap:10px}.stack button{text-align:left;padding-left:16px}.clock{font-variant-numeric:tabular-nums}.time{font-size:18px}body.inner #bg:after{content:'';position:absolute;inset:0;background:#22051959}a{color:var(--c)}
 @media(max-width:365px){main{padding-inline:11px}.strip button{font-size:12px}header button{padding-inline:8px}.hero h1{font-size:49px}.glass{padding:14px}.group{padding:0 12px}nav button{font-size:11px}}@media(max-height:750px){.hero{padding:17px 0 9px}.hero .primary{margin-top:14px}.hero h1{font-size:45px}.row{min-height:58px}.group .row{padding:9px 0}.row{font-size:14px}.row small{font-size:12px}.hero{padding:12px 0 4px}.row>svg:first-child{margin-right:0}.group{margin:8px 0}}
+.calhead{margin:8px 0}.calhead i{width:47px}.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:5px;text-align:center;gap:1px}.week button{padding:7px 0 12px;position:relative;font-size:16px;border-radius:16px}.week button span{display:block;font-weight:400;font-size:12px;margin-bottom:4px}.week button:disabled{opacity:.3}.week button.debt:after,.week button.noted:after{content:"";position:absolute;width:5px;height:5px;bottom:5px;left:calc(50% - 2px);background:currentColor;border-radius:50%}.week button.debt:after{border-radius:0;transform:rotate(45deg);background:none;border:1px solid currentColor}.grid{padding:0}.grid small{padding:6px 0}.yeargrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:14px 0}.yeargrid button{padding:0;font-size:15px}dialog .dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}dialog input:not([type=checkbox]){display:block;min-width:0;width:100%;margin:6px 0;padding-inline:5px}dialog input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:#8b2141}.picks{display:flex;flex-wrap:wrap;gap:6px}.picks label{display:flex;align-items:center;gap:5px;min-height:44px;padding:4px 12px 4px 6px;border:1px solid #fff4;border-radius:20px}.picks label:has(:checked){background:#ffebcf;color:#47112b}#err{color:#ffd2aa}dialog:has(#range){max-height:96dvh}dialog{overscroll-behavior:contain}body:has(dialog[open]){overflow:hidden}.flex h1{margin:10px 0}.calhead button{font-size:15px}.week+.center .edit{min-height:32px;padding:3px}.week{margin-bottom:6px}
+@media(max-width:360px){.calhead button,.dates input,.yeargrid button{font-size:13px}.dates{font-size:14px}.calhead{gap:1px}dialog{padding-inline:12px}}
 </style><div id="bg"></div><main></main><nav aria-label="Разделы"></nav><dialog></dialog><div id="toast" role="status"></div><script>const $=q=>document.querySelector(q),dlg=$('dialog'),key='ajr.prayer.preview.1'
 const names=['Фаджр','Зухр','Аср','Магриб','Иша'],times=[340,750,890,985,1080],rise=440
 let s={log:{},alerts:[1,1,1,1,1],before:0,private:false,hide:false,rem:null,offset:0,epoch:Date.now(),base:905},saved=true
 try{Object.assign(s,JSON.parse(localStorage.getItem(key)||'{}'))}catch{saved=false}
-let page=0,day=0,mode=0,toastTimer,prevMinute,undo=null
+let page=location.hash==='#diary'?1:0,day=0,mode=0,toastTimer,prevMinute,undo=null
 function save(){try{localStorage.setItem(key,JSON.stringify(s));saved=true}catch{saved=false}}
 const icons={
 home:'M3 11 12 3l9 8v10h-6v-7H9v7H3Z',
@@ -31,7 +33,7 @@ const strip=(arr,active,f)=>'<div class="strip">'+arr.map((x,i)=>btn(x,f(i),i===
 const pad=n=>String(n).padStart(2,'0'),fmt=n=>pad(Math.floor(n/60)%24)+':'+pad(n%60)
 const seconds=()=>Math.min(86399,s.base*60+Math.floor(Math.max(0,Date.now()-s.epoch)/1000)),now=()=>Math.floor(seconds()/60)
 const current=()=>times.findLastIndex(t=>t<=now()),id=(d,i)=>d+':'+i
-const state=(d,i)=>!d&&i>current()?'':s.log[id(d,i)]||'',date=d=>d===0?'Сегодня':d===-1?'Вчера':(14+d)+' декабря'
+const state=(d,i)=>!d&&i>current()?'':s.log[id(d,i)]||''
 const words={juma:'Джума','':'Без отметки',done:'Совершён',owed:'К возмещению',paid:'Возмещён',skip:'Не учитываю'}
 const pending=()=>Object.keys(s.log).filter(k=>s.log[k]==='owed'&&(parseInt(k)!==0||+k.split(':')[1]<=current())).sort((a,b)=>parseInt(a)-parseInt(b))
 function notice(t,action=''){clearTimeout(toastTimer);$('#toast').innerHTML=t?'<div class="flex"><span>'+t+'</span>'+btn(action?'Отменить':'OK',action||'notice()')+'</div>':'';if(t)toastTimer=setTimeout(()=>notice(),5500)}
@@ -42,17 +44,17 @@ function change(m){s.base=m;s.epoch=Date.now();s.rem=null;undo=null;save();close
 function record(d,i,value){
  const k=id(d,i),old=state(d,i)
  if(!d&&i>current()||old===value)return
- undo={k,old,rem:s.rem};if(value)s.log[k]=value;else delete s.log[k]
+ undo={k,old,rem:s.rem,inBatch:s.batch?.includes(k)};if(undo.inBatch)s.batch=s.batch.filter(x=>x!==k);if(value)s.log[k]=value;else delete s.log[k]
  if(!d&&s.rem?.i===i)s.rem=null
  save();closeBox();draw();notice(names[i]+' · '+words[value].toLowerCase(),'rollback()')
 }
-function rollback(){if(!undo)return;const {k,old,rem}=undo;if(old)s.log[k]=old;else delete s.log[k];s.rem=rem;undo=null;save();notice();draw()}
+function rollback(){if(!undo)return;const {k,old,rem}=undo;if(old)s.log[k]=old;else delete s.log[k];s.rem=rem;if(undo.inBatch)s.batch.push(k);undo=null;save();notice();draw()}
 function edit(d,i){
  let old=state(d,i),past=d<0||i<current()||i===0&&now()>=rise
  const opt=(title,v)=>old===v?'':btn(title,`record(${d},${i},'${v}')`,'wide')
- sheet(names[i]+' · '+date(d).toLowerCase(),'<p>'+words[old]+'</p>'+(old==='owed'?opt('Возместил','paid'):'')+opt(d===-3&&i===1?'Совершил Зухр':'Совершил вовремя','done')+(d===-3&&i===1?opt('Совершил Джума','juma'):'')+(past?opt('Добавить к возмещению','owed')+(old!=='owed'?opt('Уже возместил','paid'):''):'')+opt('Не учитывать','skip')+(old?opt('Убрать отметку',''):'')+'<small>Причину указывать не нужно. Без твоей отметки ничего не добавится к возмещению.</small>')
+ sheet(names[i]+' · '+date(d).toLowerCase(),'<p>'+words[old]+'</p>'+(old==='owed'?opt('Возместил','paid'):'')+opt(friday(d)&&i===1?'Совершил Зухр':'Совершил вовремя','done')+(friday(d)&&i===1?opt('Совершил Джума','juma'):'')+(past?opt('Добавить к возмещению','owed')+(old!=='owed'?opt('Уже возместил','paid'):''):'')+opt('Не учитывать','skip')+(old?opt('Убрать отметку',''):'')+'<small>Причину указывать не нужно. Без твоей отметки ничего не добавится к возмещению.</small>')
 }
-function owe(){sheet('К возмещению',pending().map(k=>{const [d,i]=k.split(':').map(Number);return row('undo',names[i],date(d),`edit(${d},${i})`)}).join('')+(pending().length?'':'<p>Пока ничего не добавлено.</p>')+btn('Выбрать день', 'go(1);selectDay(-1)','wide'))}
+
 function mark(i){
  if(i<0||i===0&&now()>=rise)return btn('Открыть дневник','go(1)','primary')
  const v=state(0,i)
@@ -73,16 +75,14 @@ function home(){
  strip(names.map((n,j)=>n+'<span>'+(state(0,j)==='done'?'✓ ':'')+fmt(times[j])+'</span>'),gap?-1:i,j=>'change('+(times[j]+15)+')')+
  '<div class="hero"><div class="stamp">'+(gap?'Следующий намаз':'Сейчас · с '+fmt(times[i]))+'</div><h1>'+(gap?label:names[i])+'</h1><b class="clock">'+(gap?'В '+fmt(time):label+' в '+fmt(time))+' · через <span id="left"></span></b><br>'+mark(i)+'</div>'+
  '<div class="center small">Демо · '+fmt(now())+' · Время условное</div>'+
- group(row('undo','К возмещению',pending().length?'Осталось по твоим отметкам':'Нет добавленных намазов','owe()','<span style="flex:none;font-size:26px">'+pending().length+'</span>'+icon('next'))+
+ group(row('undo','К возмещению',total()?'Осталось по твоим отметкам':'Нет добавленных намазов','owe()','<span style="flex:none;font-size:26px">'+total()+'</span>'+icon('next'))+
  row('book','Дневник намазов','Сегодня отмечено '+names.filter((_,j)=>state(0,j)==='done').length+' из 5','go(1)'))+
  row('screen','Виджет и уведомление','Попробовать быструю отметку','go(2)')
 }
 function diary(){
- return '<h1>Дневник</h1><header>'+btn(icon('back'),'selectDay('+Math.max(-6,day-1)+')','','Раньше')+'<b>'+(day===-3?'Пятница':date(day))+' · '+(14+day)+' дек.</b>'+(day?btn(icon('next'),'selectDay('+(day+1)+')','','Позже'):'<span style="width:47px"></span>')+'</header>'+
- strip(['8','9','10','11','12','13','14'],day+6,j=>'selectDay('+(j-6)+')')+
- group(names.map((n,j)=>{const future=!day&&j>current(),v=state(day,j);return row(v==='done'||v==='paid'||v==='juma'?'check':j===0||j===4?'moon':'sun',day===-3&&j===1?'Зухр / Джума':n,future?'Ещё не наступил':words[v],future?'notice(\'Для будущего намаза отметка недоступна\')':`edit(${day},${j})`,'<b>'+fmt(times[j])+'</b>')+(j===0?'<small class="line">Восход · '+fmt(rise)+'</small>':'')}).join(''))+
- row('undo','К возмещению','Посмотреть список','owe()',String(pending().length)+icon('next'))+
- '<p class="small">В примере доступны семь дней. Время условное.</p>'
+ return weekView()+
+ group(names.map((n,j)=>{const future=!day&&j>current(),v=state(day,j);return row(v==='done'||v==='paid'||v==='juma'?'check':j===0||j===4?'moon':'sun',friday(day)&&j===1?'Зухр / Джума':n,future?'Ещё не наступил':words[v],future?'notice(\'Для будущего намаза отметка недоступна\')':`edit(${day},${j})`,day?icon('next'):'<b>'+fmt(times[j])+'</b>')+(!day&&j===0?'<small class="line">Восход · '+fmt(rise)+'</small>':'')}).join(''))+
+ row('undo','К возмещению','Посмотреть список','owe()',String(total())+icon('next'))
 }
 const sounds=['Выключено','Короткий сигнал','Без звука','Азан по нажатию']
 let unlocked=false
@@ -126,8 +126,117 @@ function draw(){
  $('nav').innerHTML=['Сегодня','Дневник','Виджеты','Сигналы'].map((n,j)=>btn(icon(['home','book','screen','bell'][j])+n,'go('+j+')',page===j?'on':'')).join('')
  tick()
 }
-function tick(){if(prevMinute!==now()){if(dlg.open&&current()!==times.findLastIndex(t=>t<=prevMinute))closeBox();draw();return}const el=$('#left');if(el){let num=nextEvent()[1]*60-seconds();el.textContent=fmt(Math.floor(num/60))+':'+pad(num%60)}}
+function tick(){if(prevMinute!==now()){draw();return}const el=$('#left');if(el){let num=nextEvent()[1]*60-seconds();el.textContent=fmt(Math.floor(num/60))+':'+pad(num%60)}}
 dlg.addEventListener('click',e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)closeBox()})
+const DAY=86400000,origin=Date.UTC(2026,11,14),first=(Date.UTC(1900,0,1)-origin)/DAY
+const dt=d=>new Date(origin+d*DAY),offset=(y,m,n=1)=>(Date.UTC(y,m,n)-origin)/DAY
+const iso=d=>dt(d).toISOString().slice(0,10),date=d=>dt(d).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).replace(/ г\.$/,'')
+const week=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь']
+const dow=d=>(dt(d).getUTCDay()+6)%7,friday=d=>dow(d)===4
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const total=()=>pending().length+(s.estimate||0)
+const backToday=()=>btn('К сегодняшнему дню','pick(0)','edit')
+function pick(d){closeBox();if(page!==1)go(1);selectDay(d);scrollTo(0,0)}
+function cell(d,compact=false){
+ const marks=names.map((_,j)=>state(d,j))
+ const dot=marks.includes('owed')?'debt':marks.some(Boolean)?'noted':''
+ return `<button class="${d===day?'on ':''}${dot}" onclick="pick(${d})" ${d>0||d<first?'disabled':''} title="${date(d)}">${compact?'<span>'+week[dow(d)]+'</span>':''}${dt(d).getUTCDate()}</button>`
+}
+function weekView(){
+ const a=Math.min(day-dow(day),-6)
+ return '<div class="flex"><h1>Дневник</h1>'+btn('+ Пропуски','addMenu()','soft')+'</div>'+
+ '<div class="flex calhead">'+(day>first?btn(icon('back'),'selectDay('+(day-1)+')','','Раньше'):'<i></i>')+
+ btn(date(day)+' ⌄','monthView()','soft')+(day?btn(icon('next'),'selectDay('+(day+1)+')','','Позже'):'<i></i>')+'</div>'+
+ '<div class="glass week">'+seq(7,j=>cell(a+j,true))+'</div>'+(day?'<div class="center">'+backToday()+'</div>':'')
+}
+function monthView(y=dt(day).getUTCFullYear(),m=dt(day).getUTCMonth()){
+ const a=offset(y,m),days=offset(y,m+1)-a
+ const arrow=n=>{const b=dt(offset(y,m+n));return btn(icon(n<0?'back':'next'),`monthView(${b.getUTCFullYear()},${b.getUTCMonth()})`,'',n<0?'Предыдущий месяц':'Следующий месяц')}
+ sheet('Выбери дату','<div class="flex calhead">'+(a>first?arrow(-1):'<i></i>')+btn(months[m]+' '+y+' ⌄','years('+y+')','soft')+(offset(y,m+1)<=0?arrow(1):'<i></i>')+'</div>'+
+ '<div class="week grid">'+week.map(n=>'<small>'+n+'</small>').join('')+'<i></i>'.repeat(dow(a))+seq(days,j=>cell(a+j))+'</div><p class="small center">● Есть отметки　 ◇ К возмещению</p>'+btn('Выбрать год','years('+y+')','wide')+backToday())
+}
+function years(y){
+ const hi=Math.min(2026,Math.max(1911,y+5)),lo=hi-11
+ sheet('Выбери год','<div class="flex calhead">'+(lo>1900?btn(icon('back'),'years('+(lo-6)+')','','Раньше'):'<i></i>')+'<b>'+lo+' - '+hi+'</b>'+(hi<2026?btn(icon('next'),'years('+(hi+7)+')','','Позже'):'<i></i>')+'</div><div class="yeargrid">'+seq(12,i=>btn(String(lo+i),'monthList('+(lo+i)+')',lo+i===y?'on':'soft'))+'</div>'+backToday())
+}
+function monthList(y){
+ sheet('Выбери месяц',btn(y+' ⌄','years('+y+')','soft')+'<div class="yeargrid">'+seq(12,m=>btn(months[m],`monthView(${y},${m})`,'soft'))+'</div>'+backToday())
+}
+function owe(limit=12){
+ const list=pending()
+ sheet('К возмещению',(s.estimate?row('undo','Без точных дат','Осталось '+s.estimate,'estimateBox()'):'')+
+ list.slice(0,limit).map(k=>{const [d,i]=k.split(':').map(Number);return row('undo',names[i],date(d),`edit(${d},${i})`)}).join('')+
+ (list.length>limit?btn('Ещё записи · '+(list.length-limit),'more('+limit+')','wide'):'')+
+ (total()?'':'<p>Пока ничего не добавлено.</p>')+btn('+ Пропуски','addMenu()','primary')+btn('Выбрать день','monthView()','wide'))
+}
+function more(n){const y=dlg.scrollTop;owe(n+30);dlg.scrollTop=y}
+function addMenu(){
+ sheet('Добавить пропуски',row('book','Выбрать день','Перейти к нужной дате','monthView()')+
+ row('undo','За период','Отметить сразу несколько дней','period()')+
+ row('clock','Не помню точные даты','Указать примерное количество','estimateBox()')+
+ (s.batch?btn('Отменить последнее добавление за период','clearBatch()','wide'):''))
+}
+function estimateBox(){
+ sheet('Без точных дат','<p>Укажи остаток без намазов, которые уже внесены по датам. Этот счётчик хранится отдельно.</p><label>Осталось намазов<input id="amount" type="number" inputmode="numeric" min="0" max="999999" value="'+(s.estimate||'')+'" placeholder="Например, 25"></label><p id="err" role="alert"></p>'+
+ (s.estimate?btn('Возместил один','setEstimate(s.estimate-1)','primary'):'')+btn('Сохранить остаток',"setEstimate($('#amount').valueAsNumber)",'wide'))
+}
+let previousCount=0
+function setEstimate(n){
+ if(!Number.isInteger(n)||n<0||n>999999){$('#err').textContent='Введи целое число от 0 до 999 999';return}
+ previousCount=s.estimate||0;s.estimate=n;save();closeBox();draw();notice('Без дат осталось '+n,'s.estimate=previousCount;save();notice();draw()')
+}
+let draftRange,preview
+function dateField(label,d,max=-1){
+ return '<label>'+label+'<input type="date" required min="1900-01-01" max="'+iso(max)+'" value="'+iso(d)+'"></label>'
+}
+function period(again=false){
+ if(!again){const from=day||-1;draftRange={a:from,b:from,prayers:names.map(()=>true),omit:[]}}
+ const r=draftRange
+ sheet('Пропуски за период','<form id="range"><small>Обе даты включены. Сегодня заполняется в дневнике.</small><div class="dates">'+dateField('С',r.a)+dateField('По',r.b)+'</div><p>Какие намазы пропущены?</p><div class="picks">'+names.map((n,i)=>'<label><input type="checkbox" '+(r.prayers[i]?'checked':'')+'>'+n+'</label>').join('')+'</div><div id="omit"></div><button type="button" class="edit" onclick="exception()">+ Исключить даты</button><p id="err" role="alert"></p><button class="primary">Проверить расчёт</button></form>')
+ r.omit.forEach(pair=>exception(...pair))
+ $('#range').onsubmit=e=>{e.preventDefault();calculate()}
+}
+function exception(a,b){
+ const base=$('#range input').valueAsNumber
+ a=a??(Number.isFinite(base)?(base-origin)/DAY:-1)
+ $('#omit').insertAdjacentHTML('beforeend','<div class="line"><div class="flex">Исключить дни<button type="button" class="edit" onclick="this.closest(\'.line\').remove()">Убрать</button></div><div class="dates">'+dateField('С',a)+dateField('По',b??a)+'</div></div>')
+}
+function calculate(){
+ const get=el=>Array.from(el.querySelectorAll('input[type=date]'),x=>(x.valueAsNumber-origin)/DAY)
+ const [a,b]=get($('#range')),prayers=Array.from(document.querySelectorAll('#range input[type=checkbox]'),x=>x.checked),omit=Array.from(document.querySelectorAll('#omit .line'),get)
+ const fail=t=>$('#err').textContent=t
+ if(!Number.isInteger(a)||!Number.isInteger(b)||a<first||b>=0||b<a)return fail('Проверь даты начала и конца периода.')
+ if(!prayers.some(Boolean))return fail('Выбери хотя бы один намаз.')
+ if(omit.some(([x,y])=>!Number.isInteger(x)||!Number.isInteger(y)||x<a||y>b||x>y))return fail('Исключения должны быть внутри периода. Проверь порядок дат.')
+ draftRange={a,b,prayers,omit}
+ let keys=[],skip=0,exist=0
+ for(let d=a;d<=b;d++){
+  if(omit.some(([x,y])=>x<=d&&d<=y)){skip++;continue}
+  prayers.forEach((on,i)=>{if(on){if(state(d,i))exist++;else keys.push(id(d,i))}})
+ }
+ if(!keys.length)return fail('Добавлять нечего. Все дни исключены или уже отмечены.')
+ preview=keys
+ sheet('Проверь расчёт','<p>'+date(a)+' - '+date(b)+'</p><p>'+names.filter((_,i)=>prayers[i]).join(', ')+'</p><div class="glass">Дней в периоде · '+(b-a+1)+'<p>Исключено дней · '+skip+'</p>Уже отмечено намазов · '+exist+'<div class="num">+ '+keys.length+'</div>Остаток после добавления · '+(total()+keys.length)+'</div><p class="small">Существующие записи сохранятся.'+(s.estimate?' Проверь пересечение с остатком без дат ('+s.estimate+').':'')+'</p>'+btn('Добавить к возмещению','applyRange()','primary')+btn('Изменить период','period(true)','wide'))
+}
+function applyRange(){
+ if(!preview)return
+ const keys=preview.filter(k=>!s.log[k]),old=s.batch
+ if(!keys.length)return period(true)
+ for(const k of keys)s.log[k]='owed'
+ s.batch=keys;save()
+ if(!saved){for(const k of keys)delete s.log[k];s.batch=old;sheet('Не удалось сохранить','<p>Недостаточно места в браузере. Попробуй меньший период.</p>'+btn('Изменить','period(true)','primary'));return}
+ preview=null;closeBox();draw();notice('Добавлено намазов · '+keys.length,'clearBatch()')
+}
+function clearBatch(){
+ if(!s.batch)return
+ const left=s.batch.filter(k=>s.log[k]==='owed')
+ sheet('Отменить добавление?','<p>Снимем отметки «К возмещению» из последнего периода ('+left.length+'). Возмещённые и изменённые записи останутся.</p>'+btn('Снять отметки','removeBatch()','primary')+btn('Оставить','closeBox()','wide'))
+}
+function removeBatch(){
+ for(const k of s.batch)if(s.log[k]==='owed')delete s.log[k]
+ delete s.batch;save();closeBox();draw();notice('Добавление отменено')
+}
+
 if(Date.now()-s.epoch>3600000){s.epoch=Date.now();s.rem=null}save();draw();setInterval(tick,1000)
 
 function advanceBox(){
